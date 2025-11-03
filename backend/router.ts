@@ -1,13 +1,10 @@
 import Router from 'express'
-import PostController from "./postController";
+import PostController from "./controller/postController";
 const route = new Router();
 
 route.post('/', PostController.initUser)
-route.get('/', async (req, res) => {
-
-})
-route.get('/:id', (req, res) => {})
-route.put('/:id', (req, res) => {})
+route.get('/:id', PostController.getUserData)
+route.put('/:id', PostController.putUser)
 route.delete('/:id', (req, res) => {})
 
 export default route;
